@@ -1,0 +1,1297 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Mis 15 Años - Yesenia | Invitación Oficial</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Tipografías de lujo -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        /* ==========================================================================
+           PALETA ROSA BLUSH EMPOLVADO, PÉTALOS SUAVES Y ORO ROSA METÁLICO
+           ========================================================================== */
+        :root {
+            --bg-cream: #FFF8FA;
+            --bg-blush-light: #F9DFE6;
+            --bg-blush-mid: #F3C6D3;
+            --rosegold-light: #E8B8A8;
+            --rosegold-mid: #C98A7A;
+            --rosegold-dark: #9E5E52;
+            --ink-burgundy: #5A2836;
+            --ink-muted: #7C4454;
+        }
+
+        * {
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle at 50% 30%, #FFF8FA 0%, #F9DFE6 48%, #F3C6D3 100%);
+            color: var(--ink-burgundy);
+            min-height: 100vh;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* Destellos ambientales en el fondo */
+        body::before {
+            content: "";
+            position: fixed;
+            inset: 0;
+            background-image: 
+                radial-gradient(circle at 18% 22%, rgba(255, 255, 255, 0.8) 0%, transparent 36%),
+                radial-gradient(circle at 82% 78%, rgba(201, 138, 122, 0.25) 0%, transparent 42%),
+                radial-gradient(circle at 80% 18%, rgba(243, 198, 211, 0.65) 0%, transparent 32%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Clases Tipográficas */
+        .font-script {
+            font-family: 'Great Vibes', cursive;
+        }
+        .font-cinzel {
+            font-family: 'Cinzel Decorative', serif;
+        }
+        .font-serif-elegant {
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        /* Texto con efecto Oro Rosa Metálico Animado */
+        .rosegold-foil-text {
+            background: linear-gradient(
+                135deg,
+                #9E5E52 0%,
+                #E8B8A8 25%,
+                #C98A7A 50%,
+                #E8B8A8 75%,
+                #9E5E52 100%
+            );
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: shineRoseGold 5.5s linear infinite;
+            filter: drop-shadow(0px 1px 2px rgba(158, 94, 82, 0.25));
+        }
+
+        @keyframes shineRoseGold {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Partículas flotantes de pétalos y destellos dorados */
+        #petals-container {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-petal {
+            position: absolute;
+            border-radius: 150% 0 150% 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.9), rgba(243, 198, 211, 0.75));
+            box-shadow: 0 2px 8px rgba(201, 138, 122, 0.18);
+            animation: floatPetal linear infinite;
+            opacity: 0;
+        }
+
+        .floating-sparkle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, #FFF8FA 10%, #E8B8A8 60%, transparent 100%);
+            animation: floatPetal linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes floatPetal {
+            0% {
+                transform: translateY(-8vh) rotate(0deg) translateX(0px);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.9;
+            }
+            85% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(108vh) rotate(360deg) translateX(35px);
+                opacity: 0;
+            }
+        }
+
+        /* Lienzo HTML5 Canvas de Fuegos Artificiales */
+        #fireworks-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 40;
+        }
+
+        /* ==========================================================================
+           SISTEMA DE TARJETA DINÁMICA DE DOS HOJAS (DÍPTICO 3D)
+           ========================================================================== */
+        .scene-container {
+            perspective: 2400px;
+            width: 100%;
+            max-width: 1080px;
+            padding: 1rem;
+            z-index: 10;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        .invitation-card {
+            position: relative;
+            width: 100%;
+            max-width: 480px;
+            min-height: 710px;
+            transition: max-width 1.15s cubic-bezier(0.645, 0.045, 0.355, 1),
+                        transform 1.15s cubic-bezier(0.645, 0.045, 0.355, 1);
+            transform-style: preserve-3d;
+        }
+
+        @media (min-width: 880px) {
+            .invitation-card.is-open {
+                max-width: 1020px;
+            }
+        }
+
+        /* PORTADA CERRADA DE LUJO (Gira en 3D como libro al abrir) */
+        .card-cover {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(155deg, #FFF8FA 0%, #F9DFE6 54%, #F3C6D3 100%);
+            border-radius: 22px;
+            z-index: 20;
+            transform-origin: left center;
+            transition: transform 1.25s cubic-bezier(0.645, 0.045, 0.355, 1),
+                        opacity 0.6s ease 0.55s,
+                        visibility 0.6s ease 0.55s;
+            backface-visibility: hidden;
+            box-shadow: 0 24px 55px rgba(158, 94, 82, 0.28), 0 0 0 1.5px rgba(201, 138, 122, 0.55);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 1.4rem;
+            overflow: hidden;
+        }
+
+        .card-cover::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background-image: radial-gradient(rgba(201, 138, 122, 0.14) 1px, transparent 1px);
+            background-size: 18px 18px;
+            pointer-events: none;
+        }
+
+        .invitation-card.is-open .card-cover {
+            transform: rotateY(-176deg);
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        /* INTERIOR DE DOS HOJAS LADO A LADO */
+        .card-inside {
+            position: relative;
+            width: 100%;
+            min-height: 710px;
+            background: linear-gradient(160deg, #FFF8FA 0%, #F9DFE6 52%, #F3C6D3 100%);
+            border-radius: 22px;
+            box-shadow: 0 26px 65px rgba(158, 94, 82, 0.3), 0 0 0 1.5px rgba(201, 138, 122, 0.55);
+            opacity: 0;
+            transform: scale(0.96);
+            transition: opacity 0.9s ease 0.3s, transform 0.9s ease 0.3s;
+            display: grid;
+            grid-template-columns: 1fr;
+            overflow: hidden;
+        }
+
+        @media (min-width: 880px) {
+            .card-inside {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .invitation-card.is-open .card-inside {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        /* Pliegue central realista con sombra interior entre las 2 hojas en escritorio */
+        @media (min-width: 880px) {
+            .book-crease {
+                position: absolute;
+                top: 0;
+                bottom: 0;
+                left: 50%;
+                width: 42px;
+                transform: translateX(-50%);
+                background: linear-gradient(
+                    90deg,
+                    rgba(158, 94, 82, 0) 0%,
+                    rgba(158, 94, 82, 0.18) 47%,
+                    rgba(255, 248, 250, 0.85) 50%,
+                    rgba(158, 94, 82, 0.18) 53%,
+                    rgba(158, 94, 82, 0) 100%
+                );
+                pointer-events: none;
+                z-index: 15;
+            }
+        }
+
+        /* Sello de Lacre Interactivo en Oro Rosa */
+        .wax-seal {
+            background: radial-gradient(circle at 35% 35%, #E8B8A8 0%, #C98A7A 55%, #9E5E52 100%);
+            box-shadow: 0 8px 20px rgba(158, 94, 82, 0.38), inset 0 2px 6px rgba(255, 248, 250, 0.65);
+            border: 2px solid rgba(255, 248, 250, 0.75);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .wax-seal:hover {
+            transform: scale(1.07);
+            box-shadow: 0 10px 24px rgba(158, 94, 82, 0.5), inset 0 2px 6px rgba(255, 248, 250, 0.8);
+        }
+
+        /* Botones Elegantes en Oro Rosa */
+        .btn-rosegold {
+            background: linear-gradient(135deg, #9E5E52 0%, #C98A7A 50%, #9E5E52 100%);
+            background-size: 200% auto;
+            color: #FFF8FA;
+            font-weight: 600;
+            transition: all 0.35s ease;
+            box-shadow: 0 6px 20px rgba(158, 94, 82, 0.35);
+        }
+
+        .btn-rosegold:hover {
+            background-position: right center;
+            transform: translateY(-2px);
+            box-shadow: 0 10px 26px rgba(158, 94, 82, 0.45);
+        }
+
+        .btn-rosegold:active {
+            transform: translateY(0);
+        }
+
+        .btn-outline-rosegold {
+            border: 1.5px solid #C98A7A;
+            color: #7C4454;
+            background: rgba(255, 248, 250, 0.8);
+            backdrop-filter: blur(6px);
+            transition: all 0.3s ease;
+        }
+
+        .btn-outline-rosegold:hover {
+            background: rgba(243, 198, 211, 0.45);
+            border-color: #9E5E52;
+            color: #5A2836;
+            transform: translateY(-2px);
+        }
+
+        /* Ecualizador Musical */
+        .eq-bar {
+            width: 3px;
+            background: #9E5E52;
+            border-radius: 2px;
+            animation: eqPulse 0.8s ease-in-out infinite alternate;
+        }
+        .eq-bar:nth-child(1) { height: 8px; animation-delay: 0.1s; }
+        .eq-bar:nth-child(2) { height: 15px; animation-delay: 0.3s; }
+        .eq-bar:nth-child(3) { height: 10px; animation-delay: 0.2s; }
+        .eq-bar:nth-child(4) { height: 14px; animation-delay: 0.4s; }
+
+        .paused .eq-bar {
+            animation: none;
+            height: 4px !important;
+            opacity: 0.45;
+        }
+
+        @keyframes eqPulse {
+            0% { height: 4px; }
+            100% { height: 16px; }
+        }
+
+        /* Esquinas ornamentales */
+        .corner-ornament {
+            position: absolute;
+            width: 64px;
+            height: 64px;
+            pointer-events: none;
+            opacity: 0.9;
+        }
+
+        /* Destellos alrededor del arco fotográfico */
+        @keyframes twinkleStar {
+            0%, 100% { opacity: 0.35; transform: scale(0.85); }
+            50% { opacity: 1; transform: scale(1.2); }
+        }
+        .star-sparkle {
+            transform-origin: center;
+            animation: twinkleStar 2.6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Partículas flotantes de pétalos y destellos dorados -->
+    <div id="petals-container"></div>
+
+    <!-- Lienzo HTML5 Canvas para Fuegos Artificiales -->
+    <canvas id="fireworks-canvas"></canvas>
+
+    <!-- Control Flotante de Música de Quinceañera -->
+    <button id="music-toggle-btn"
+            aria-label="Controlar música de vals"
+            title="Activar / Pausar Vals de Quinceañera"
+            class="fixed top-4 right-4 z-50 flex items-center gap-2.5 px-3.5 py-2 rounded-full bg-[#FFF8FA]/95 border border-[#C98A7A]/60 text-[#5A2836] shadow-md backdrop-blur-md hover:border-[#9E5E52] transition-all cursor-pointer paused">
+        <div class="flex items-end gap-[2px] h-4" id="eq-visualizer">
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+            <span class="eq-bar"></span>
+        </div>
+        <span id="music-status-text" class="text-xs font-semibold tracking-wider uppercase">Vals Off</span>
+    </button>
+
+    <!-- Sugerencia interactiva discreta -->
+    <div id="firework-hint" class="hidden fixed top-4 left-4 z-30 px-3.5 py-1.5 rounded-full bg-[#FFF8FA]/90 border border-[#C98A7A]/50 text-[11px] font-medium text-[#7C4454] shadow-sm backdrop-blur-sm pointer-events-none">
+        ✨ Toca cualquier parte de la pantalla para lanzar fuegos artificiales
+    </div>
+
+    <!-- Contenedor Principal 3D -->
+    <main class="scene-container">
+        <div id="invitation-card" class="invitation-card">
+
+            <!-- =================================================================
+                 PORTADA CERRADA DE LUJO
+                 ================================================================= -->
+            <section class="card-cover" id="card-cover">
+                <div class="relative w-full h-full flex flex-col items-center justify-between border-[1.5px] border-[#C98A7A]/55 rounded-2xl p-6 sm:p-8 text-center bg-white/40 backdrop-blur-[2px]">
+                    
+                    <!-- Esquinas Ornamentales en Oro Rosa -->
+                    <svg class="corner-ornament top-2 left-2" viewBox="0 0 100 100" fill="none">
+                        <path d="M5 95 V20 Q20 20 20 5 H95" stroke="#9E5E52" stroke-width="2"/>
+                        <path d="M12 85 V28 Q28 28 28 12 H85" stroke="#C98A7A" stroke-width="1.2"/>
+                        <circle cx="20" cy="20" r="3.5" fill="#9E5E52"/>
+                    </svg>
+                    <svg class="corner-ornament top-2 right-2 rotate-90" viewBox="0 0 100 100" fill="none">
+                        <path d="M5 95 V20 Q20 20 20 5 H95" stroke="#9E5E52" stroke-width="2"/>
+                        <path d="M12 85 V28 Q28 28 28 12 H85" stroke="#C98A7A" stroke-width="1.2"/>
+                        <circle cx="20" cy="20" r="3.5" fill="#9E5E52"/>
+                    </svg>
+                    <svg class="corner-ornament bottom-2 left-2 -rotate-90" viewBox="0 0 100 100" fill="none">
+                        <path d="M5 95 V20 Q20 20 20 5 H95" stroke="#9E5E52" stroke-width="2"/>
+                        <path d="M12 85 V28 Q28 28 28 12 H85" stroke="#C98A7A" stroke-width="1.2"/>
+                        <circle cx="20" cy="20" r="3.5" fill="#9E5E52"/>
+                    </svg>
+                    <svg class="corner-ornament bottom-2 right-2 rotate-180" viewBox="0 0 100 100" fill="none">
+                        <path d="M5 95 V20 Q20 20 20 5 H95" stroke="#9E5E52" stroke-width="2"/>
+                        <path d="M12 85 V28 Q28 28 28 12 H85" stroke="#C98A7A" stroke-width="1.2"/>
+                        <circle cx="20" cy="20" r="3.5" fill="#9E5E52"/>
+                    </svg>
+
+                    <!-- Encabezado con Tiara -->
+                    <div class="mt-3 flex flex-col items-center">
+                        <svg class="w-16 h-12 mb-2 drop-shadow-[0_2px_6px_rgba(158,94,82,0.3)]" viewBox="0 0 120 80" fill="none">
+                            <path d="M15 62 L25 26 L45 44 L60 14 L75 44 L95 26 L105 62 Z" stroke="url(#roseCrownGrad)" stroke-width="2.5" fill="rgba(232,184,168,0.28)" stroke-linejoin="round"/>
+                            <path d="M15 68 H105" stroke="url(#roseCrownGrad)" stroke-width="2.5" stroke-linecap="round"/>
+                            <circle cx="60" cy="10" r="3.5" fill="#9E5E52"/>
+                            <circle cx="25" cy="22" r="2.5" fill="#C98A7A"/>
+                            <circle cx="95" cy="22" r="2.5" fill="#C98A7A"/>
+                            <circle cx="60" cy="48" r="3.5" fill="#9E5E52"/>
+                            <defs>
+                                <linearGradient id="roseCrownGrad" x1="15" y1="14" x2="105" y2="68" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#9E5E52"/>
+                                    <stop offset="0.5" stop-color="#E8B8A8"/>
+                                    <stop offset="1" stop-color="#9E5E52"/>
+                                </linearGradient>
+                            </defs>
+                        </svg>
+                        <span class="font-cinzel text-[11px] sm:text-xs tracking-[0.28em] text-[#7C4454] font-semibold uppercase">
+                            Te Invito a Celebrar
+                        </span>
+                        <h2 class="font-cinzel text-2xl sm:text-3xl font-bold tracking-[0.14em] rosegold-foil-text mt-1.5 uppercase">
+                            Mis 15 Años
+                        </h2>
+                    </div>
+
+                    <!-- Nombre Central "Yesenia" y Sello de Lacre Interactivo -->
+                    <div class="my-2 relative flex flex-col items-center">
+                        <div class="w-40 h-[1px] bg-gradient-to-r from-transparent via-[#C98A7A] to-transparent mb-2"></div>
+                        <h1 class="font-script text-7xl sm:text-8xl rosegold-foil-text leading-none py-1 px-4 select-none">
+                            Yesenia
+                        </h1>
+                        <div class="w-48 h-[1px] bg-gradient-to-r from-transparent via-[#C98A7A] to-transparent mt-1 mb-4"></div>
+
+                        <!-- Sello de Lacre Interactivo en Oro Rosa -->
+                        <button type="button"
+                                id="wax-seal-btn"
+                                title="Toca el sello para abrir la invitación"
+                                class="wax-seal w-18 h-18 p-1 rounded-full flex items-center justify-center my-1 cursor-pointer">
+                            <div class="w-14 h-14 rounded-full border border-[#FFF8FA]/75 flex flex-col items-center justify-center leading-none">
+                                <span class="font-cinzel text-base font-bold text-[#FFF8FA] tracking-wider">15</span>
+                                <span class="font-cinzel text-[7px] font-bold text-[#FFF8FA]/95 tracking-widest uppercase mt-0.5">Años</span>
+                            </div>
+                        </button>
+
+                        <p class="font-serif-elegant italic text-lg sm:text-xl text-[#5A2836] mt-3 max-w-xs font-medium">
+                            "Hay momentos en la vida que imaginamos, soñamos y esperamos... uno de ellos ha llegado"
+                        </p>
+                    </div>
+
+                    <!-- Fecha resumida y Botón Principal -->
+                    <div class="mb-2 flex flex-col items-center gap-3.5 w-full">
+                        <div class="flex items-center gap-3 text-xs sm:text-sm font-cinzel font-bold tracking-[0.2em] text-[#7C4454]">
+                            <span>19</span>
+                            <span class="text-[#C98A7A]">•</span>
+                            <span>DICIEMBRE</span>
+                            <span class="text-[#C98A7A]">•</span>
+                            <span>5:00 PM</span>
+                        </div>
+
+                        <button id="open-invitation-btn"
+                                class="btn-rosegold px-8 py-3.5 rounded-full font-cinzel text-xs sm:text-sm tracking-[0.18em] uppercase flex items-center gap-2.5 cursor-pointer">
+                            <span>Abrir Invitación</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/>
+                            </svg>
+                        </button>
+                    </div>
+
+                </div>
+            </section>
+
+            <!-- =================================================================
+                 INTERIOR DE DOS HOJAS (DÍPTICO ABIERTO)
+                 ================================================================= -->
+            <section class="card-inside" id="card-inside">
+                <!-- Pliegue central realista en escritorio -->
+                <div class="book-crease hidden md:block"></div>
+
+                <!-- =============================================================
+                     HOJA 1 (IZQUIERDA): "UNA NOCHE MÁGICA" + RETRATO EN ARCO
+                     ============================================================= -->
+                <div class="p-5 sm:p-7 flex flex-col justify-between items-center text-center border-b md:border-b-0 border-[#C98A7A]/30 relative">
+                    <div class="w-full h-full border border-[#C98A7A]/45 rounded-2xl p-4 sm:p-5 flex flex-col justify-between items-center bg-white/50">
+                        
+                        <!-- Título Superior de la Primera Hoja -->
+                        <div class="w-full">
+                            <span class="font-cinzel text-[10px] sm:text-[11px] tracking-[0.26em] text-[#7C4454] font-bold uppercase">
+                                Una Noche Mágica
+                            </span>
+                            <h3 class="font-script text-5xl sm:text-6xl rosegold-foil-text leading-tight mt-0.5">
+                                Yesenia
+                            </h3>
+                        </div>
+
+                        <!-- Marco Vertical en Forma de Arco con Doble Borde en Oro Rosa -->
+                        <div class="relative my-2 w-52 sm:w-56 h-68 sm:h-72 flex items-center justify-center group">
+                            <!-- Contenedor principal en forma de arco -->
+                            <div class="relative w-full h-full rounded-t-full overflow-hidden border-[3px] border-[#9E5E52] shadow-[0_10px_24px_rgba(158,94,82,0.3)] bg-gradient-to-b from-[#FFF8FA] via-[#F9DFE6] to-[#F3C6D3]">
+                                <!-- Fotografía adjunta de Yesenia -->
+                                <img id="quinceanera-photo"
+                                     src="images (4) 15 años.jpg"
+                                     onerror="this.onerror=null; this.src='https://placehold.co/450x620/F9DFE6/9E5E52?text=Yesenia+-+15+A%C3%B1os';"
+                                     alt="Yesenia - Mis 15 Años"
+                                     style="object-fit: cover; object-position: center 20%;"
+                                     class="w-full h-full transition-transform duration-700 group-hover:scale-105" />
+
+                                <!-- Doble borde interior en oro rosa claro -->
+                                <div class="absolute inset-1.5 rounded-t-full border-[1.5px] border-[#E8B8A8]/90 pointer-events-none"></div>
+                                <!-- Degradado inferior sutil -->
+                                <div class="absolute inset-x-0 bottom-0 h-10 bg-gradient-to-t from-[#5A2836]/25 to-transparent pointer-events-none"></div>
+                            </div>
+
+                            <!-- Destellos dorados alrededor del arco -->
+                            <svg class="absolute -top-2 -left-2 w-7 h-7 pointer-events-none star-sparkle" style="animation-delay: 0.2s;" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#C98A7A"/>
+                            </svg>
+                            <svg class="absolute top-6 -right-3 w-6 h-6 pointer-events-none star-sparkle" style="animation-delay: 1.1s;" viewBox="0 0 24 24" fill="none">
+                                <path d="M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z" fill="#9E5E52"/>
+                            </svg>
+
+                            <!-- Detalle floral en la esquina inferior izquierda -->
+                            <svg class="absolute -bottom-2 -left-3 w-14 h-14 pointer-events-none drop-shadow-sm" viewBox="0 0 60 60" fill="none">
+                                <path d="M12 48 Q2 32 10 18 Q22 28 22 44 Z" fill="#9eb39c"/>
+                                <path d="M22 48 Q36 30 48 36 Q36 48 26 50 Z" fill="#b5c7b3"/>
+                                <circle cx="20" cy="38" r="13" fill="#F3C6D3"/>
+                                <circle cx="20" cy="38" r="7" fill="#FFF8FA"/>
+                                <circle cx="35" cy="44" r="9" fill="#C98A7A"/>
+                            </svg>
+
+                            <!-- Botón discreto de cámara en la esquina para subir/cambiar foto localmente -->
+                            <input type="file" id="photo-upload-input" accept="image/*" class="hidden" />
+                            <button type="button"
+                                    id="change-photo-btn"
+                                    title="Cambiar o subir fotografía de la quinceañera"
+                                    aria-label="Cambiar fotografía"
+                                    class="absolute bottom-2 right-2 z-20 w-8 h-8 rounded-full bg-[#FFF8FA]/95 hover:bg-[#FFF8FA] border border-[#9E5E52] text-[#9E5E52] shadow-md flex items-center justify-center transition-all hover:scale-110 cursor-pointer">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M3 9a2 2 0 012-2h.93a2 2 0 001.664-.89l.812-1.22A2 2 0 0110.07 4h3.86a2 2 0 011.664.89l.812 1.22A2 2 0 0018.07 7H19a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2V9z"/>
+                                    <circle cx="12" cy="13" r="3"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Emotiva frase de invitación de 15 Años -->
+                        <div class="space-y-1.5 font-serif-elegant text-[#5A2836] px-2">
+                            <p class="italic text-base sm:text-lg leading-snug font-semibold">
+                                "Con la bendición de Dios y el amor de mis padres, deseo compartir contigo la alegría de comenzar esta hermosa etapa."
+                            </p>
+                            <p class="text-xs sm:text-sm font-sans text-[#7C4454]">
+                                Tu presencia hará inolvidable la celebración de mis <strong class="text-[#9E5E52]">15 Años</strong>.
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- =============================================================
+                     HOJA 2 (DERECHA): DETALLES DEL EVENTO, CONTADOR Y RSVP
+                     ============================================================= -->
+                <div class="p-5 sm:p-7 flex flex-col justify-between items-center text-center relative">
+                    <div class="w-full h-full border border-[#C98A7A]/45 rounded-2xl p-4 sm:p-5 flex flex-col justify-between items-center bg-white/50">
+                        
+                        <!-- Fecha y Hora -->
+                        <div class="w-full">
+                            <span class="font-cinzel text-[11px] tracking-[0.26em] text-[#7C4454] font-bold uppercase">
+                                Sábado • Recepción de Gala
+                            </span>
+
+                            <div class="mt-3 flex items-center justify-center gap-4">
+                                <div class="text-right">
+                                    <span class="block font-cinzel text-[10px] tracking-widest text-[#7C4454] uppercase">Mes</span>
+                                    <span class="block font-cinzel text-xs sm:text-sm font-bold text-[#9E5E52] uppercase">Diciembre</span>
+                                </div>
+                                <div class="px-4 py-0.5 border-x border-[#C98A7A]/60">
+                                    <span class="font-cinzel text-4xl sm:text-5xl font-bold rosegold-foil-text">19</span>
+                                </div>
+                                <div class="text-left">
+                                    <span class="block font-cinzel text-[10px] tracking-widest text-[#7C4454] uppercase">Hora</span>
+                                    <span class="block font-cinzel text-xs sm:text-sm font-bold text-[#9E5E52]">5:00 PM</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Contador Regresivo hacia el 19 de diciembre de 2026 a las 17:00 -->
+                        <div class="w-full my-3 pt-2.5 border-t border-[#C98A7A]/30">
+                            <p class="font-cinzel text-[10px] tracking-[0.22em] text-[#7C4454] font-bold uppercase mb-2">
+                                Cuenta Regresiva para el Gran Día
+                            </p>
+                            <div class="grid grid-cols-4 gap-2 text-center" id="countdown-grid">
+                                <div class="bg-[#FFF8FA]/95 border border-[#C98A7A]/45 rounded-xl py-1.5 px-1 shadow-sm">
+                                    <span id="cd-days" class="block font-cinzel text-base sm:text-lg font-bold text-[#9E5E52]">00</span>
+                                    <span class="text-[9px] uppercase tracking-wider text-[#7C4454] font-medium">Días</span>
+                                </div>
+                                <div class="bg-[#FFF8FA]/95 border border-[#C98A7A]/45 rounded-xl py-1.5 px-1 shadow-sm">
+                                    <span id="cd-hours" class="block font-cinzel text-base sm:text-lg font-bold text-[#9E5E52]">00</span>
+                                    <span class="text-[9px] uppercase tracking-wider text-[#7C4454] font-medium">Horas</span>
+                                </div>
+                                <div class="bg-[#FFF8FA]/95 border border-[#C98A7A]/45 rounded-xl py-1.5 px-1 shadow-sm">
+                                    <span id="cd-minutes" class="block font-cinzel text-base sm:text-lg font-bold text-[#9E5E52]">00</span>
+                                    <span class="text-[9px] uppercase tracking-wider text-[#7C4454] font-medium">Min</span>
+                                </div>
+                                <div class="bg-[#FFF8FA]/95 border border-[#C98A7A]/45 rounded-xl py-1.5 px-1 shadow-sm">
+                                    <span id="cd-seconds" class="block font-cinzel text-base sm:text-lg font-bold text-[#9E5E52]">00</span>
+                                    <span class="text-[9px] uppercase tracking-wider text-[#7C4454] font-medium">Seg</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Lugar del Evento: Casa de Campo Fundo Leticia -->
+                        <div class="my-2 w-full bg-[#FFF8FA]/90 border border-[#C98A7A]/45 rounded-xl p-3.5 shadow-sm">
+                            <div class="flex justify-center mb-1 text-[#9E5E52]">
+                                <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 21s-6-5.686-6-10a6 6 0 1112 0c0 4.314-6 10-6 10z"/>
+                                    <circle cx="12" cy="11" r="2.5"/>
+                                </svg>
+                            </div>
+                            <h4 class="font-cinzel text-sm sm:text-base font-bold text-[#5A2836] tracking-wide">
+                                Casa de Campo Fundo Leticia
+                            </h4>
+                            <p class="text-xs text-[#7C4454] mt-0.5">
+                                Jardines Principales • Recepción Campestre
+                            </p>
+                            <button id="open-map-btn"
+                                    class="mt-2 inline-flex items-center gap-1.5 text-xs font-cinzel font-bold tracking-wider text-[#9E5E52] hover:text-[#5A2836] underline underline-offset-4 cursor-pointer transition-colors">
+                                <span>Cómo Llegar</span>
+                                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/>
+                                </svg>
+                            </button>
+                        </div>
+
+                        <!-- Código de Vestimenta -->
+                        <div class="w-full flex items-center justify-center text-xs my-2">
+                            <span class="px-3.5 py-1 rounded-full border border-[#C98A7A]/50 bg-[#F9DFE6]/80 font-cinzel font-bold tracking-wider text-[#5A2836]">
+                                ✦ Dress Code: Elegante / Gala
+                            </span>
+                        </div>
+
+                        <!-- Botones de Acción -->
+                        <div class="w-full flex flex-col gap-2 mt-1">
+                            <button id="open-rsvp-btn"
+                                    class="btn-rosegold w-full py-3 rounded-full font-cinzel text-xs tracking-[0.16em] uppercase cursor-pointer">
+                                Confirmar Asistencia (RSVP)
+                            </button>
+                            <button id="close-invitation-btn"
+                                    class="btn-outline-rosegold w-full py-2 rounded-full font-cinzel text-[11px] font-bold tracking-[0.16em] uppercase cursor-pointer">
+                                ← Volver a la Portada
+                            </button>
+                        </div>
+
+                    </div>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- =====================================================================
+         MODAL INTERACTIVO DE CONFIRMACIÓN DE ASISTENCIA (RSVP)
+         ===================================================================== -->
+    <div id="rsvp-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#3A1622]/60 backdrop-blur-sm">
+        <div class="relative w-full max-w-md bg-[#FFF8FA] border-2 border-[#C98A7A]/70 rounded-2xl p-6 sm:p-8 shadow-2xl text-center text-[#5A2836]">
+            <button id="close-rsvp-modal" aria-label="Cerrar ventana" class="absolute top-4 right-4 text-[#9E5E52] hover:text-[#5A2836] text-xl font-bold cursor-pointer">✕</button>
+            
+            <span class="font-cinzel text-xs tracking-[0.22em] text-[#9E5E52] font-bold uppercase">15 Años de Yesenia</span>
+            <h3 class="font-cinzel text-xl sm:text-2xl rosegold-foil-text font-bold mt-1 mb-2">Confirmar Asistencia</h3>
+            <p class="text-xs sm:text-sm text-[#7C4454] mb-5">
+                Confirma tu asistencia para celebrar juntos en la Casa de Campo Fundo Leticia.
+            </p>
+
+            <form id="rsvp-form" class="space-y-4 text-left">
+                <div>
+                    <label for="guest-name" class="block text-xs font-cinzel font-bold tracking-wider text-[#5A2836] mb-1">Nombre del Invitado *</label>
+                    <input type="text" id="guest-name" required placeholder="Ej. Familia Gómez / Sofía Vargas"
+                           class="w-full px-4 py-2.5 rounded-xl bg-[#F9DFE6]/55 border border-[#C98A7A]/55 text-[#5A2836] placeholder-[#9E5E52]/55 text-sm focus:outline-none focus:border-[#9E5E52]">
+                </div>
+
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label for="guest-count" class="block text-xs font-cinzel font-bold tracking-wider text-[#5A2836] mb-1">Acompañantes</label>
+                        <select id="guest-count"
+                                class="w-full px-3 py-2.5 rounded-xl bg-[#F9DFE6]/55 border border-[#C98A7A]/55 text-[#5A2836] text-sm focus:outline-none focus:border-[#9E5E52]">
+                            <option value="1">1 Persona (Solo yo)</option>
+                            <option value="2" selected>2 Personas</option>
+                            <option value="3">3 Personas</option>
+                            <option value="4">4 Personas</option>
+                            <option value="5">5 Personas</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label for="guest-status" class="block text-xs font-cinzel font-bold tracking-wider text-[#5A2836] mb-1">Asistencia</label>
+                        <select id="guest-status"
+                                class="w-full px-3 py-2.5 rounded-xl bg-[#F9DFE6]/55 border border-[#C98A7A]/55 text-[#5A2836] text-sm focus:outline-none focus:border-[#9E5E52]">
+                            <option value="si">¡Sí, asistiré!</option>
+                            <option value="no">No podré asistir</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="guest-wish" class="block text-xs font-cinzel font-bold tracking-wider text-[#5A2836] mb-1">Mensaje para Yesenia (Opcional)</label>
+                    <textarea id="guest-wish" rows="2" placeholder="Escribe tus mejores deseos para Yesenia en sus 15 Años..."
+                              class="w-full px-4 py-2 rounded-xl bg-[#F9DFE6]/55 border border-[#C98A7A]/55 text-[#5A2836] placeholder-[#9E5E52]/55 text-sm focus:outline-none focus:border-[#9E5E52]"></textarea>
+                </div>
+
+                <button type="submit" class="btn-rosegold w-full py-3 rounded-full font-cinzel text-xs tracking-[0.18em] uppercase mt-2 cursor-pointer">
+                    Enviar Confirmación
+                </button>
+            </form>
+
+            <!-- Confirmación Visual -->
+            <div id="rsvp-success" class="hidden py-6 space-y-3">
+                <div class="w-14 h-14 mx-auto rounded-full bg-[#F9DFE6] border-2 border-[#9E5E52] flex items-center justify-center text-2xl text-[#9E5E52] font-bold">
+                    ✓
+                </div>
+                <h4 class="font-cinzel text-lg font-bold text-[#5A2836]">¡Confirmación Exitosa!</h4>
+                <p id="rsvp-summary-text" class="text-sm text-[#7C4454]"></p>
+                <button id="rsvp-done-btn" class="btn-outline-rosegold px-6 py-2 rounded-full font-cinzel text-xs font-bold tracking-wider uppercase mt-2 cursor-pointer">
+                    Volver a la Invitación
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         MODAL DE UBICACIÓN (CASA DE CAMPO FUNDO LETICIA / FUNDO LETIVCIA)
+         ===================================================================== -->
+    <div id="map-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#3A1622]/60 backdrop-blur-sm">
+        <div class="relative w-full max-w-md bg-[#FFF8FA] border-2 border-[#C98A7A]/70 rounded-2xl p-6 shadow-2xl text-center text-[#5A2836]">
+            <button id="close-map-modal" aria-label="Cerrar mapa" class="absolute top-4 right-4 text-[#9E5E52] hover:text-[#5A2836] text-xl font-bold cursor-pointer">✕</button>
+            
+            <span class="font-cinzel text-xs tracking-[0.22em] text-[#9E5E52] font-bold uppercase">Ubicación del Evento</span>
+            <h3 class="font-cinzel text-lg sm:text-xl rosegold-foil-text font-bold mt-1">Casa de Campo Fundo Leticia</h3>
+            <p class="text-[11px] text-[#7C4454] font-medium">(Ref. Fundo Letivcia / Fundo Leticia)</p>
+            <p class="text-xs text-[#7C4454] mt-1 mb-4">Sábado 19 de Diciembre de 2026 • A partir de las 5:00 PM</p>
+
+            <!-- Mapa Ilustrativo Estilizado -->
+            <div class="relative w-full h-48 rounded-xl overflow-hidden border border-[#C98A7A]/55 bg-[#F9DFE6] mb-4 flex items-center justify-center">
+                <svg class="w-full h-full" viewBox="0 0 400 200" fill="none">
+                    <path d="M0 40 H400 M0 80 H400 M0 120 H400 M0 160 H400 M80 0 V200 M160 0 V200 M240 0 V200 M320 0 V200" stroke="#F3C6D3" stroke-width="1"/>
+                    <path d="M0 145 Q130 125 230 160 T400 135 V200 H0 Z" fill="#DCE8DA"/>
+                    <path d="M20 180 Q140 90 260 95 T390 30" stroke="#9E5E52" stroke-width="4.5" stroke-linecap="round"/>
+                    <path d="M20 180 Q140 90 260 95 T390 30" stroke="#FFF8FA" stroke-width="1.2" stroke-dasharray="6 6"/>
+                    <g transform="translate(225, 55)">
+                        <circle cx="15" cy="38" r="10" fill="rgba(158,94,82,0.3)"/>
+                        <path d="M15 0 C7 0 0 7 0 15 C0 26 15 38 15 38 C15 38 30 26 30 15 C30 7 23 0 15 0 Z" fill="#9E5E52"/>
+                        <circle cx="15" cy="14" r="5" fill="#FFF8FA"/>
+                    </g>
+                </svg>
+                <div class="absolute bottom-2 left-3 right-3 bg-[#FFF8FA]/95 border border-[#C98A7A]/50 rounded-lg px-3 py-1.5 text-[11px] font-medium text-[#5A2836] shadow-sm">
+                    📍 Casa de Campo Fundo Leticia (Fundo Letivcia) — Zona Campestre
+                </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2.5 justify-center">
+                <a href="https://maps.google.com/?q=Casa+de+Campo+Fundo+Leticia" target="_blank" rel="noopener noreferrer"
+                   class="btn-rosegold px-5 py-2.5 rounded-full font-cinzel text-xs tracking-wider uppercase">
+                    Abrir en Google Maps
+                </a>
+                <button id="close-map-btn-bottom" class="btn-outline-rosegold px-5 py-2.5 rounded-full font-cinzel text-xs font-bold tracking-wider uppercase cursor-pointer">
+                    Cerrar
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         LÓGICA JAVASCRIPT: PARTÍCULAS, FUEGOS ARTIFICIALES, VALS Y CONTADOR
+         ===================================================================== -->
+    <script>
+        /**
+         * 1. GENERADOR DE PÉTALOS Y DESTELLOS DORADOS FLOTANTES
+         */
+        function initFloatingPetals() {
+            const container = document.getElementById('petals-container');
+            const count = window.innerWidth < 640 ? 18 : 30;
+            for (let i = 0; i < count; i++) {
+                const el = document.createElement('div');
+                const isSparkle = i % 3 === 0;
+                el.className = isSparkle ? 'floating-sparkle' : 'floating-petal';
+                const size = isSparkle ? (Math.random() * 6 + 4) : (Math.random() * 10 + 7);
+                el.style.width = `${size}px`;
+                el.style.height = isSparkle ? `${size}px` : `${size * 0.75}px`;
+                el.style.left = `${Math.random() * 100}vw`;
+                el.style.animationDuration = `${Math.random() * 9 + 9}s`;
+                el.style.animationDelay = `${Math.random() * 8}s`;
+                container.appendChild(el);
+            }
+        }
+
+        /**
+         * 2. MOTOR DE FUEGOS ARTIFICIALES EN HTML5 CANVAS (60FPS)
+         */
+        const FireworksEngine = (() => {
+            const canvas = document.getElementById('fireworks-canvas');
+            const ctx = canvas.getContext('2d');
+            let width = window.innerWidth;
+            let height = window.innerHeight;
+            let rockets = [];
+            let particles = [];
+            let autoLaunchInterval = null;
+            let isCardOpened = false;
+
+            // Paleta en tonos oro rosa, rosa fucsia pastel, champagne y dorado
+            const palette = [
+                { h: 342, s: 85, l: 65 },  // Rosa fucsia pastel
+                { h: 14,  s: 75, l: 65 },  // Oro rosa cálido
+                { h: 38,  s: 90, l: 68 },  // Champagne dorado
+                { h: 330, s: 88, l: 72 },  // Rosa brillante
+                { h: 45,  s: 95, l: 74 }   // Destello dorado
+            ];
+
+            function resize() {
+                width = canvas.width = window.innerWidth;
+                height = canvas.height = window.innerHeight;
+            }
+
+            window.addEventListener('resize', resize);
+            resize();
+
+            class Rocket {
+                constructor(startX, targetX, targetY) {
+                    this.x = startX;
+                    this.y = height;
+                    this.targetX = targetX;
+                    this.targetY = targetY;
+                    const angle = Math.atan2(targetY - this.y, targetX - this.x);
+                    const speed = Math.random() * 3 + 9.5;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+                    this.trail = [];
+                    this.color = palette[Math.floor(Math.random() * palette.length)];
+                }
+
+                update() {
+                    this.trail.push({ x: this.x, y: this.y });
+                    if (this.trail.length > 6) this.trail.shift();
+
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.vy += 0.08;
+
+                    const distToTarget = Math.hypot(this.targetX - this.x, this.targetY - this.y);
+                    if (distToTarget < 18 || this.vy >= 0) {
+                        explode(this.x, this.y, this.color);
+                        return false;
+                    }
+                    return true;
+                }
+
+                draw() {
+                    ctx.beginPath();
+                    if (this.trail.length > 0) {
+                        ctx.moveTo(this.trail[0].x, this.trail[0].y);
+                        for (let point of this.trail) {
+                            ctx.lineTo(point.x, point.y);
+                        }
+                    }
+                    ctx.strokeStyle = `hsla(${this.color.h}, ${this.color.s}%, ${this.color.l}%, 0.9)`;
+                    ctx.lineWidth = 2.2;
+                    ctx.stroke();
+                }
+            }
+
+            class Particle {
+                constructor(x, y, color) {
+                    this.x = x;
+                    this.y = y;
+                    this.color = color;
+                    const angle = Math.random() * Math.PI * 2;
+                    const velocity = Math.random() * 5.8 + 1.2;
+                    this.vx = Math.cos(angle) * velocity;
+                    this.vy = Math.sin(angle) * velocity;
+                    this.friction = 0.96;
+                    this.gravity = 0.065;
+                    this.alpha = 1;
+                    this.decay = Math.random() * 0.014 + 0.01;
+                    this.size = Math.random() * 2.5 + 1.2;
+                    this.twinkle = Math.random() > 0.4;
+                }
+
+                update() {
+                    this.vx *= this.friction;
+                    this.vy *= this.friction;
+                    this.vy += this.gravity;
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.alpha -= this.decay;
+                    return this.alpha > 0;
+                }
+
+                draw() {
+                    ctx.save();
+                    const flicker = this.twinkle ? (Math.random() * 0.35 + 0.65) : 1;
+                    ctx.globalAlpha = Math.max(0, this.alpha * flicker);
+                    ctx.beginPath();
+                    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsl(${this.color.h}, ${this.color.s}%, ${this.color.l}%)`;
+                    ctx.shadowBlur = 10;
+                    ctx.shadowColor = `hsl(${this.color.h}, ${this.color.s}%, ${this.color.l}%)`;
+                    ctx.fill();
+                    ctx.restore();
+                }
+            }
+
+            function explode(x, y, baseColor) {
+                const count = window.innerWidth < 640 ? 50 : 78;
+                for (let i = 0; i < count; i++) {
+                    const color = Math.random() > 0.25 ? baseColor : palette[Math.floor(Math.random() * palette.length)];
+                    particles.push(new Particle(x, y, color));
+                }
+            }
+
+            function launchTo(targetX, targetY) {
+                const startX = width * (0.2 + Math.random() * 0.6);
+                rockets.push(new Rocket(startX, targetX, targetY));
+            }
+
+            function launchCelebrationBurst() {
+                const bursts = window.innerWidth < 640 ? 5 : 8;
+                for (let i = 0; i < bursts; i++) {
+                    setTimeout(() => {
+                        const tx = width * (0.15 + Math.random() * 0.7);
+                        const ty = height * (0.12 + Math.random() * 0.38);
+                        launchTo(tx, ty);
+                    }, i * 250);
+                }
+            }
+
+            function startAmbientShow() {
+                isCardOpened = true;
+                launchCelebrationBurst();
+                if (autoLaunchInterval) clearInterval(autoLaunchInterval);
+                autoLaunchInterval = setInterval(() => {
+                    if (isCardOpened && !document.hidden) {
+                        const tx = width * (0.15 + Math.random() * 0.7);
+                        const ty = height * (0.12 + Math.random() * 0.42);
+                        launchTo(tx, ty);
+                    }
+                }, 2200);
+            }
+
+            function loop() {
+                ctx.globalCompositeOperation = 'destination-out';
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.24)';
+                ctx.fillRect(0, 0, width, height);
+                ctx.globalCompositeOperation = 'source-over';
+
+                rockets = rockets.filter(r => {
+                    r.draw();
+                    return r.update();
+                });
+
+                particles = particles.filter(p => {
+                    p.draw();
+                    return p.update();
+                });
+
+                requestAnimationFrame(loop);
+            }
+
+            loop();
+
+            return {
+                launchTo,
+                startAmbientShow
+            };
+        })();
+
+        /**
+         * 3. MÚSICA TEMÁTICA DE QUINCEAÑERA (VALS CLÁSICO - WEB AUDIO API)
+         */
+        const WaltzMusicPlayer = (() => {
+            let audioCtx = null;
+            let isPlaying = false;
+            let schedulerTimer = null;
+            let currentStep = 0;
+
+            const N = {
+                C3: 130.81, G3: 196.00,
+                C4: 261.63, D4: 293.66, E4: 329.63, F4: 349.23, G4: 392.00, A4: 440.00, B4: 493.88,
+                C5: 523.25, D5: 587.33, E5: 659.25, F5: 698.46, G5: 783.99, A5: 880.00
+            };
+
+            const waltzScore = [
+                [N.C4, N.C3, 1], [N.E4, N.G3, 1], [N.G4, N.G3, 1],
+                [N.G4, N.C3, 1], [N.E5, N.G3, 1], [N.E5, N.G3, 1],
+                [N.C5, N.C3, 1], [N.C5, N.G3, 1], [null, N.G3, 1],
+                [N.G4, N.C3, 1], [N.G4, N.G3, 1], [null, N.G3, 1],
+
+                [N.C4, N.G3, 1], [N.E4, N.D4, 1], [N.G4, N.D4, 1],
+                [N.G4, N.G3, 1], [N.F5, N.D4, 1], [N.F5, N.D4, 1],
+                [N.D5, N.G3, 1], [N.D5, N.D4, 1], [null, N.D4, 1],
+                [N.B4, N.G3, 1], [N.B4, N.D4, 1], [null, N.D4, 1],
+
+                [N.D4, N.G3, 1], [N.F4, N.D4, 1], [N.A4, N.D4, 1],
+                [N.A4, N.G3, 1], [N.F5, N.D4, 1], [N.F5, N.D4, 1],
+                [N.D5, N.G3, 1], [N.D5, N.D4, 1], [null, N.D4, 1],
+                [N.A4, N.G3, 1], [N.A4, N.D4, 1], [null, N.D4, 1],
+
+                [N.D4, N.C3, 1], [N.E4, N.G3, 1], [N.G4, N.G3, 1],
+                [N.G4, N.C3, 1], [N.E5, N.G3, 1], [N.E5, N.G3, 1],
+                [N.C5, N.C3, 2], [N.G4, N.G3, 1],
+                [N.C5, N.C3, 3]
+            ];
+
+            function initContext() {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume();
+                }
+            }
+
+            function playMusicBoxNote(freq, time, duration, volume = 0.14) {
+                if (!freq || !audioCtx) return;
+
+                const osc = audioCtx.createOscillator();
+                const overtone = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, time);
+
+                overtone.type = 'triangle';
+                overtone.frequency.setValueAtTime(freq * 2, time);
+
+                const overtoneGain = audioCtx.createGain();
+                overtoneGain.gain.setValueAtTime(0.03, time);
+                overtoneGain.gain.exponentialRampToValueAtTime(0.0001, time + duration * 0.8);
+
+                gain.gain.setValueAtTime(0.001, time);
+                gain.gain.linearRampToValueAtTime(volume, time + 0.03);
+                gain.gain.exponentialRampToValueAtTime(0.0008, time + duration * 1.45);
+
+                osc.connect(gain);
+                overtone.connect(overtoneGain);
+                overtoneGain.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(time);
+                overtone.start(time);
+                osc.stop(time + duration * 1.5);
+                overtone.stop(time + duration * 1.5);
+            }
+
+            function playStringsBassNote(freq, time, duration) {
+                if (!freq || !audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+
+                osc.type = 'sine';
+                osc.frequency.setValueAtTime(freq, time);
+
+                gain.gain.setValueAtTime(0.001, time);
+                gain.gain.linearRampToValueAtTime(0.065, time + 0.04);
+                gain.gain.exponentialRampToValueAtTime(0.0008, time + duration * 0.95);
+
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+
+                osc.start(time);
+                osc.stop(time + duration);
+            }
+
+            function scheduleNextBeat() {
+                if (!isPlaying) return;
+
+                const tempo = 152;
+                const beatDuration = 60 / tempo;
+                const now = audioCtx.currentTime;
+
+                const [melodyFreq, bassFreq, beats] = waltzScore[currentStep];
+                const noteDuration = beatDuration * beats;
+
+                playMusicBoxNote(melodyFreq, now, noteDuration, 0.14);
+                playStringsBassNote(bassFreq, now, beatDuration * 0.9);
+
+                currentStep = (currentStep + 1) % waltzScore.length;
+                schedulerTimer = setTimeout(scheduleNextBeat, beatDuration * 1000);
+            }
+
+            function updateUI() {
+                const btn = document.getElementById('music-toggle-btn');
+                const text = document.getElementById('music-status-text');
+                if (isPlaying) {
+                    btn.classList.remove('paused');
+                    text.textContent = 'Vals On';
+                } else {
+                    btn.classList.add('paused');
+                    text.textContent = 'Vals Off';
+                }
+            }
+
+            function play() {
+                initContext();
+                if (isPlaying) return;
+                isPlaying = true;
+                updateUI();
+                scheduleNextBeat();
+            }
+
+            function pause() {
+                isPlaying = false;
+                clearTimeout(schedulerTimer);
+                updateUI();
+            }
+
+            function toggle() {
+                if (isPlaying) pause();
+                else play();
+            }
+
+            return { play, pause, toggle };
+        })();
+
+        /**
+         * 4. CONTADOR REGRESIVO HACIA EL SÁBADO 19 DE DICIEMBRE DE 2026 A LAS 5:00 PM
+         */
+        function initCountdown() {
+            const targetDate = new Date(2026, 11, 19, 17, 0, 0);
+
+            function update() {
+                const now = new Date();
+                const diff = targetDate - now;
+
+                if (diff <= 0) {
+                    document.getElementById('cd-days').textContent = '00';
+                    document.getElementById('cd-hours').textContent = '00';
+                    document.getElementById('cd-minutes').textContent = '00';
+                    document.getElementById('cd-seconds').textContent = '00';
+                    return;
+                }
+
+                const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+                const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+                const minutes = Math.floor((diff / 1000 / 60) % 60);
+                const seconds = Math.floor((diff / 1000) % 60);
+
+                document.getElementById('cd-days').textContent = String(days).padStart(2, '0');
+                document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+                document.getElementById('cd-minutes').textContent = String(minutes).padStart(2, '0');
+                document.getElementById('cd-seconds').textContent = String(seconds).padStart(2, '0');
+            }
+
+            update();
+            setInterval(update, 1000);
+        }
+
+        /**
+         * 5. CONTROLADORES DE INTERACCIÓN Y MODALES
+         */
+        document.addEventListener('DOMContentLoaded', () => {
+            initFloatingPetals();
+            initCountdown();
+
+            const card = document.getElementById('invitation-card');
+            const openBtn = document.getElementById('open-invitation-btn');
+            const waxSealBtn = document.getElementById('wax-seal-btn');
+            const closeBtn = document.getElementById('close-invitation-btn');
+            const musicBtn = document.getElementById('music-toggle-btn');
+            const fireworkHint = document.getElementById('firework-hint');
+
+            function openCardExperience(e) {
+                if (e) e.stopPropagation();
+                card.classList.add('is-open');
+                fireworkHint.classList.remove('hidden');
+                WaltzMusicPlayer.play();
+                FireworksEngine.startAmbientShow();
+            }
+
+            openBtn.addEventListener('click', openCardExperience);
+            if (waxSealBtn) {
+                waxSealBtn.addEventListener('click', openCardExperience);
+            }
+
+            closeBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                card.classList.remove('is-open');
+                fireworkHint.classList.add('hidden');
+            });
+
+            musicBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                WaltzMusicPlayer.toggle();
+            });
+
+            // Botón discreto de cámara para subir/cambiar fotografía localmente
+            const changePhotoBtn = document.getElementById('change-photo-btn');
+            const photoUploadInput = document.getElementById('photo-upload-input');
+            const quinceaneraPhoto = document.getElementById('quinceanera-photo');
+
+            if (changePhotoBtn && photoUploadInput && quinceaneraPhoto) {
+                changePhotoBtn.addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    photoUploadInput.click();
+                });
+
+                photoUploadInput.addEventListener('change', (e) => {
+                    const file = e.target.files && e.target.files[0];
+                    if (file) {
+                        const reader = new FileReader();
+                        reader.onload = (event) => {
+                            quinceaneraPhoto.src = event.target.result;
+                        };
+                        reader.readAsDataURL(file);
+                    }
+                });
+            }
+
+            // Disparar fuegos artificiales al hacer clic o tocar cualquier parte de la pantalla
+            document.addEventListener('pointerdown', (e) => {
+                if (e.target.closest('button, input, select, textarea, a')) return;
+                FireworksEngine.launchTo(e.clientX, e.clientY);
+            });
+
+            // Modal RSVP
+            const rsvpModal = document.getElementById('rsvp-modal');
+            const openRsvpBtn = document.getElementById('open-rsvp-btn');
+            const closeRsvpModal = document.getElementById('close-rsvp-modal');
+            const rsvpForm = document.getElementById('rsvp-form');
+            const rsvpSuccess = document.getElementById('rsvp-success');
+            const rsvpDoneBtn = document.getElementById('rsvp-done-btn');
+
+            openRsvpBtn.addEventListener('click', () => {
+                rsvpModal.classList.remove('hidden');
+                rsvpModal.classList.add('flex');
+            });
+
+            function hideRsvp() {
+                rsvpModal.classList.add('hidden');
+                rsvpModal.classList.remove('flex');
+            }
+
+            closeRsvpModal.addEventListener('click', hideRsvp);
+            rsvpDoneBtn.addEventListener('click', hideRsvp);
+
+            rsvpForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('guest-name').value.trim();
+                const count = document.getElementById('guest-count').value;
+                const status = document.getElementById('guest-status').value;
+
+                const summary = status === 'si'
+                    ? `¡Gracias, ${name}! Hemos confirmado ${count} ${count === '1' ? 'lugar' : 'lugares'} para celebrar los 15 Años de Yesenia el sábado 19 de diciembre de 2026 en Casa de Campo Fundo Leticia.`
+                    : `Gracias por informarnos, ${name}. Agradecemos de corazón tus buenos deseos para Yesenia.`;
+
+                document.getElementById('rsvp-summary-text').textContent = summary;
+                rsvpForm.classList.add('hidden');
+                rsvpSuccess.classList.remove('hidden');
+
+                if (status === 'si') {
+                    FireworksEngine.launchTo(window.innerWidth * 0.28, window.innerHeight * 0.25);
+                    FireworksEngine.launchTo(window.innerWidth * 0.72, window.innerHeight * 0.25);
+                }
+            });
+
+            // Modal Mapa
+            const mapModal = document.getElementById('map-modal');
+            const openMapBtn = document.getElementById('open-map-btn');
+            const closeMapModal = document.getElementById('close-map-modal');
+            const closeMapBtnBottom = document.getElementById('close-map-btn-bottom');
+
+            openMapBtn.addEventListener('click', () => {
+                mapModal.classList.remove('hidden');
+                mapModal.classList.add('flex');
+            });
+
+            function hideMap() {
+                mapModal.classList.add('hidden');
+                mapModal.classList.remove('flex');
+            }
+
+            closeMapModal.addEventListener('click', hideMap);
+            closeMapBtnBottom.addEventListener('click', hideMap);
+        });
+    </script>
+</body>
+</html>
